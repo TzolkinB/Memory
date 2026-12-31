@@ -43,5 +43,7 @@ export default defineConfig({
     command: 'VITE_SHUFFLE_SEED=42 npm run build && npm run preview',
     url: 'http://localhost:4173',
     reuseExistingServer: !process.env.CI,
+    // Let Vite remove its process lock; the default SIGKILL leaves it behind.
+    gracefulShutdown: { signal: 'SIGTERM', timeout: 5000 },
   },
 });
